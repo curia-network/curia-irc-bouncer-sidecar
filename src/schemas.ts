@@ -18,10 +18,11 @@ export const createUserSchema = Joi.object({
     .description('IRC password (8-128 characters)'),
     
   nickname: Joi.string()
+    .pattern(/^[a-zA-Z\[\]\\`_^{|}][a-zA-Z0-9\[\]\\`_^{|}\-]*$/)
     .min(1)
     .max(32)
     .required()
-    .description('Display nickname (1-32 characters)'),
+    .description('IRC nickname (RFC 2812 compliant - starts with letter/special, contains letters/numbers/IRC special chars, 1-32 characters)'),
     
   realname: Joi.string()
     .min(1)
@@ -53,10 +54,11 @@ export const createNetworkSchema = Joi.object({
     .description('IRC username (IRC RFC 2812 compliant - excludes only spaces, @, and control chars, 3-32 characters)'),
     
   nickname: Joi.string()
+    .pattern(/^[a-zA-Z\[\]\\`_^{|}][a-zA-Z0-9\[\]\\`_^{|}\-]*$/)
     .min(1)
     .max(32)
     .required()
-    .description('Display nickname (1-32 characters)')
+    .description('IRC nickname (RFC 2812 compliant - starts with letter/special, contains letters/numbers/IRC special chars, 1-32 characters)')
 });
 
 /**
