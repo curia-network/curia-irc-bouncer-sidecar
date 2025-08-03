@@ -5,11 +5,11 @@ import Joi from 'joi';
  */
 export const createUserSchema = Joi.object({
   ircUsername: Joi.string()
-    .pattern(/^[a-zA-Z0-9_]+$/)
+    .pattern(/^[a-zA-Z0-9_.\-]+$/)
     .min(3)
     .max(32)
     .required()
-    .description('IRC username (alphanumeric + underscores, 3-32 characters)'),
+    .description('IRC username (alphanumeric + underscores + dots + hyphens, 3-32 characters)'),
     
   ircPassword: Joi.string()
     .min(8)
@@ -46,11 +46,11 @@ export const updateUserSchema = Joi.object({
  */
 export const createNetworkSchema = Joi.object({
   ircUsername: Joi.string()
-    .pattern(/^[a-zA-Z0-9_]+$/)
+    .pattern(/^[a-zA-Z0-9_.\-]+$/)
     .min(3)
     .max(32)
     .required()
-    .description('IRC username (alphanumeric + underscores, 3-32 characters)'),
+    .description('IRC username (alphanumeric + underscores + dots + hyphens, 3-32 characters)'),
     
   nickname: Joi.string()
     .min(1)
