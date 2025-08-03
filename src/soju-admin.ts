@@ -28,8 +28,8 @@ export interface SojuAdminResponse {
  */
 export class SojuAdminWrapper {
   private readonly SOJU_CONFIG_PATH: string;
-  private readonly DEFAULT_NETWORK_HOST = 'ergo';
-  private readonly DEFAULT_NETWORK_PORT = '6667';
+  private readonly DEFAULT_NETWORK_HOST = process.env.ERGO_HOST || 'ergo';
+  private readonly DEFAULT_NETWORK_PORT = process.env.ERGO_PORT || '6667';
 
   constructor() {
     this.SOJU_CONFIG_PATH = process.env.SOJU_CONFIG_PATH || '/etc/soju/soju.conf';
