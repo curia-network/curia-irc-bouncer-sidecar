@@ -48,7 +48,7 @@ export class SojuAdminWrapper {
     const escapedNickname = this.escapeShellArg(nickname);
     const escapedRealname = this.escapeShellArg(realname);
     
-    const cmd = `docker exec curia-irc-soju sojuctl -config ${this.SOJU_CONFIG_PATH} user create -username ${escapedUsername} -password ${escapedPassword} -nick ${escapedNickname} -realname ${escapedRealname}`;
+    const cmd = `sojuctl -config ${this.SOJU_CONFIG_PATH} user create -username ${escapedUsername} -password ${escapedPassword} -nick ${escapedNickname} -realname ${escapedRealname}`;
     
     try {
       const { stdout, stderr } = await execAsync(cmd);
@@ -98,7 +98,7 @@ export class SojuAdminWrapper {
     const escapedUsername = this.escapeShellArg(ircUsername);
     const escapedPassword = this.escapeShellArg(ircPassword);
     
-    const cmd = `docker exec curia-irc-soju sojuctl -config ${this.SOJU_CONFIG_PATH} user update ${escapedUsername} -password ${escapedPassword}`;
+    const cmd = `sojuctl -config ${this.SOJU_CONFIG_PATH} user update ${escapedUsername} -password ${escapedPassword}`;
     
     try {
       const { stdout, stderr } = await execAsync(cmd);
@@ -141,7 +141,7 @@ export class SojuAdminWrapper {
     const escapedNickname = this.escapeShellArg(nickname);
     const networkAddr = `irc+insecure://${this.DEFAULT_NETWORK_HOST}:${this.DEFAULT_NETWORK_PORT}`;
     
-    const cmd = `docker exec curia-irc-soju sojuctl -config ${this.SOJU_CONFIG_PATH} user run ${escapedUsername} network create -addr "${networkAddr}" -name commonground -username ${escapedUsername} -nick ${escapedNickname}`;
+    const cmd = `sojuctl -config ${this.SOJU_CONFIG_PATH} user run ${escapedUsername} network create -addr "${networkAddr}" -name commonground -username ${escapedUsername} -nick ${escapedNickname}`;
     
     try {
       const { stdout, stderr } = await execAsync(cmd);
@@ -190,7 +190,7 @@ export class SojuAdminWrapper {
     console.log('[SojuAdminWrapper] Testing sojuctl connection...');
     
     try {
-      const { stdout } = await execAsync(`docker exec curia-irc-soju sojuctl -config ${this.SOJU_CONFIG_PATH} user status`);
+      const { stdout } = await execAsync(`sojuctl -config ${this.SOJU_CONFIG_PATH} user status`);
       
       return {
         success: true,
